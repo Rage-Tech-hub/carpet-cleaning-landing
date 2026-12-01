@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand system — INFERRED palette (site CSS not sampleable; flagged UNKNOWN in checklist) */
+  --color-ink-950: #071c28;
+  --color-ink-900: #0c2d3f;
+  --color-ink-800: #123c52;
+  --color-ink-700: #1a4d68;
+  --color-ink-100: #d9e6ec;
+  --color-ink-50: #eef4f7;
+
+  --color-steam-600: #0e8a99;
+  --color-steam-500: #14a3b3;
+  --color-steam-400: #3fbccb;
+  --color-steam-100: #d7f1f5;
+
+  /* "Valentine" red — the brand wink. Contrast vs white ≈ 5.7:1 (WCAG AA pass) */
+  --color-love-700: #a11632;
+  --color-love-600: #c81d3c;
+  --color-love-500: #e02a4d;
+  --color-love-100: #fbe3e8;
+
+  --color-paper: #f7f8f6;
+  --color-card: #ffffff;
+
+  --font-display: "Bricolage Grotesque", "Public Sans", sans-serif;
+  --font-body: "Public Sans", "Segoe UI", sans-serif;
+
+  --shadow-lift: 0 18px 40px -18px rgba(12, 45, 63, 0.35);
+  --shadow-soft: 0 10px 30px -12px rgba(12, 45, 63, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-love-600);
+  color: #fff;
+}
+
+/* --- Carpet-weave texture (subtle, layered background) --- */
+.weave {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(12, 45, 63, 0.045) 0 2px,
+      transparent 2px 9px
+    ),
+    repeating-linear-gradient(-45deg, rgba(12, 45, 63, 0.045) 0 2px, transparent 2px 9px);
+}
+.weave-dark {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.05) 0 2px,
+      transparent 2px 9px
+    ),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 9px);
+}
+
+/* --- Scroll reveal --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --- Steam wisps --- */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(12px) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-46px) scaleX(1.6);
+    opacity: 0;
+  }
+}
+.steam-wisp {
+  animation: steam-rise 4.5s ease-out infinite;
+}
+
+/* --- Phone pulse ring --- */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 29, 60, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(200, 29, 60, 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* --- Borough marquee --- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* --- Gentle float for price chips --- */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--chip-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--chip-rot, 0deg));
+  }
+}
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+/* --- FAQ accordion --- */
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-body.open {
+  grid-template-rows: 1fr;
+}
+.faq-body > div {
+  overflow: hidden;
+}
+
+/* --- Before/after handle --- */
+.ba-handle {
+  touch-action: none;
+}

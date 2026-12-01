@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c2d3f" />
+    <!-- Meta targeting "[service] in [city]" -->
+    <title>Carpet Cleaning in London | Fixed Per-Room Prices | Carpet Valentine</title>
+    <meta
+      name="description"
+      content="Carpet & upholstery cleaning across London, 7 days a week. Fixed per-room prices published before you book — living rooms from £15. Free quotes: 07760 758503."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      LocalBusiness JSON-LD — VERIFIED data only (carpet-valentine.uk + mylocalservices.co.uk listing).
+      OWNER TODO: add streetAddress, postcode, geo, logo, openingHours, and aggregateRating ONLY once verified.
+      openingHours is deliberately omitted — the only known clock-hours came from a directory listing the owner rejected.
+      Do not ship fake reviews/ratings in schema.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Carpet Valentine",
+        "description": "Carpet and upholstery cleaning company based in London. Fixed per-room prices published in advance, open 7 days a week.",
+        "telephone": "+447760758503",
+        "email": "carpet-valentine@hotmail.com",
+        "url": "https://www.carpet-valentine.uk/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "London",
+          "addressCountry": "GB"
+        },
+        "areaServed": { "@type": "City", "name": "London" },
+        "priceRange": "£10-£45 per item/room",
+        "makesOffer": [
+          { "@type": "Offer", "name": "Living room carpet clean", "price": "15.00", "priceCurrency": "GBP" },
+          { "@type": "Offer", "name": "Double bedroom carpet clean", "price": "45.00", "priceCurrency": "GBP" },
+          { "@type": "Offer", "name": "Armchair upholstery clean", "price": "15.00", "priceCurrency": "GBP" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
